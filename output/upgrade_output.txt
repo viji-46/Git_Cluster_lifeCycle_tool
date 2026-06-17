@@ -1,0 +1,1355 @@
+ ____________________________________
+< PLAY [Verify Redis Data Integrity] >
+ ------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ________________________
+< TASK [Gathering Facts] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ ________________________________
+< TASK [Run verification script] >
+ --------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-1]
+ _____________________________
+< TASK [Print verify results] >
+ -----------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1] => 
+  msg: PASS — 1000/1000 keys verified
+ ____________
+< PLAY RECAP >
+ ------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+redis-node-1               : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+ _________________________
+< PLAY [Upgrade Replicas] >
+ -------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ________________________
+< TASK [Gathering Facts] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-4]
+ ______________________________
+< TASK [Check current version] >
+ ------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-4]
+ _________________________________
+< TASK [Skip if already upgraded] >
+ ---------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-4]
+ ___________________
+< TASK [Stop Redis] >
+ -------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-4]
+ _______________________________
+< TASK [Install target version] >
+ -------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ___________________________________________
+< TASK [redis : Install build dependencies] >
+ -------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-4]
+ ___________________________________________________
+/ TASK [redis : Check if requested Redis version is \
+\ installed]                                        /
+ ---------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-4]
+ ______________________________________
+< TASK [redis : Download Redis source] >
+ --------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-4]
+ _____________________________________
+< TASK [redis : Extract Redis source] >
+ -------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-4]
+ ________________________________________
+< TASK [redis : Build and install Redis] >
+ ----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-4]
+ _____________________________________________________
+< TASK [redis : Create Redis configuration directory] >
+ -----------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-4]
+ ____________________________________________
+< TASK [redis : Create Redis data directory] >
+ --------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-4]
+ ________________________________
+< TASK [redis : Configure Redis] >
+ --------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-4]
+ ________________________________________
+< TASK [redis : Ensure Redis is running] >
+ ----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-4]
+ ______________________
+< TASK [Wait for sync] >
+ ----------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-4]
+ ___________________________
+< TASK [Confirm cluster ok] >
+ ---------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-4]
+ _______________________
+< TASK [Print progress] >
+ -----------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-4] => 
+  msg: '[1/6] Upgraded replica 10.10.0.14 — cluster: ok'
+ _________________________
+< PLAY [Upgrade Replicas] >
+ -------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ________________________
+< TASK [Gathering Facts] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-5]
+ ______________________________
+< TASK [Check current version] >
+ ------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-5]
+ _________________________________
+< TASK [Skip if already upgraded] >
+ ---------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-5]
+ ___________________
+< TASK [Stop Redis] >
+ -------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-5]
+ _______________________________
+< TASK [Install target version] >
+ -------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ___________________________________________
+< TASK [redis : Install build dependencies] >
+ -------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-5]
+ ___________________________________________________
+/ TASK [redis : Check if requested Redis version is \
+\ installed]                                        /
+ ---------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-5]
+ ______________________________________
+< TASK [redis : Download Redis source] >
+ --------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-5]
+ _____________________________________
+< TASK [redis : Extract Redis source] >
+ -------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-5]
+ ________________________________________
+< TASK [redis : Build and install Redis] >
+ ----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-5]
+ _____________________________________________________
+< TASK [redis : Create Redis configuration directory] >
+ -----------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-5]
+ ____________________________________________
+< TASK [redis : Create Redis data directory] >
+ --------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-5]
+ ________________________________
+< TASK [redis : Configure Redis] >
+ --------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-5]
+ ________________________________________
+< TASK [redis : Ensure Redis is running] >
+ ----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-5]
+ ______________________
+< TASK [Wait for sync] >
+ ----------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-5]
+ ___________________________
+< TASK [Confirm cluster ok] >
+ ---------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-5]
+ _______________________
+< TASK [Print progress] >
+ -----------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-5] => 
+  msg: '[2/6] Upgraded replica 10.10.0.15 — cluster: ok'
+ _________________________
+< PLAY [Upgrade Replicas] >
+ -------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ________________________
+< TASK [Gathering Facts] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-6]
+ ______________________________
+< TASK [Check current version] >
+ ------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-6]
+ _________________________________
+< TASK [Skip if already upgraded] >
+ ---------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-6]
+ ___________________
+< TASK [Stop Redis] >
+ -------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-6]
+ _______________________________
+< TASK [Install target version] >
+ -------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ___________________________________________
+< TASK [redis : Install build dependencies] >
+ -------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-6]
+ ___________________________________________________
+/ TASK [redis : Check if requested Redis version is \
+\ installed]                                        /
+ ---------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-6]
+ ______________________________________
+< TASK [redis : Download Redis source] >
+ --------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-6]
+ _____________________________________
+< TASK [redis : Extract Redis source] >
+ -------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-6]
+ ________________________________________
+< TASK [redis : Build and install Redis] >
+ ----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-6]
+ _____________________________________________________
+< TASK [redis : Create Redis configuration directory] >
+ -----------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-6]
+ ____________________________________________
+< TASK [redis : Create Redis data directory] >
+ --------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-6]
+ ________________________________
+< TASK [redis : Configure Redis] >
+ --------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-6]
+ ________________________________________
+< TASK [redis : Ensure Redis is running] >
+ ----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-6]
+ ______________________
+< TASK [Wait for sync] >
+ ----------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-6]
+ ___________________________
+< TASK [Confirm cluster ok] >
+ ---------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-6]
+ _______________________
+< TASK [Print progress] >
+ -----------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-6] => 
+  msg: '[3/6] Upgraded replica 10.10.0.16 — cluster: ok'
+ ________________________
+< PLAY [Upgrade Masters] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ________________________
+< TASK [Gathering Facts] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ ______________________________
+< TASK [Check current version] >
+ ------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ _________________________________
+< TASK [Skip if already upgraded] >
+ ---------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ ________________________________________________________
+< TASK [Find this master's replica and trigger failover] >
+ --------------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-1]
+ ___________________
+< TASK [Stop Redis] >
+ -------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-1]
+ _______________________________
+< TASK [Install target version] >
+ -------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ___________________________________________
+< TASK [redis : Install build dependencies] >
+ -------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ ___________________________________________________
+/ TASK [redis : Check if requested Redis version is \
+\ installed]                                        /
+ ---------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ ______________________________________
+< TASK [redis : Download Redis source] >
+ --------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-1]
+ _____________________________________
+< TASK [redis : Extract Redis source] >
+ -------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-1]
+ ________________________________________
+< TASK [redis : Build and install Redis] >
+ ----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-1]
+ _____________________________________________________
+< TASK [redis : Create Redis configuration directory] >
+ -----------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ ____________________________________________
+< TASK [redis : Create Redis data directory] >
+ --------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ ________________________________
+< TASK [redis : Configure Redis] >
+ --------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ ________________________________________
+< TASK [redis : Ensure Redis is running] >
+ ----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-1]
+ ______________________
+< TASK [Wait for sync] >
+ ----------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-1]
+ ___________________________
+< TASK [Confirm cluster ok] >
+ ---------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-1]
+ _______________________
+< TASK [Print progress] >
+ -----------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1] => 
+  msg: '[4/6] Upgraded master 10.10.0.11 — cluster: ok'
+ ________________________
+< PLAY [Upgrade Masters] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ________________________
+< TASK [Gathering Facts] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-2]
+ ______________________________
+< TASK [Check current version] >
+ ------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-2]
+ _________________________________
+< TASK [Skip if already upgraded] >
+ ---------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-2]
+ ________________________________________________________
+< TASK [Find this master's replica and trigger failover] >
+ --------------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-2]
+ ___________________
+< TASK [Stop Redis] >
+ -------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-2]
+ _______________________________
+< TASK [Install target version] >
+ -------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ___________________________________________
+< TASK [redis : Install build dependencies] >
+ -------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-2]
+ ___________________________________________________
+/ TASK [redis : Check if requested Redis version is \
+\ installed]                                        /
+ ---------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-2]
+ ______________________________________
+< TASK [redis : Download Redis source] >
+ --------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-2]
+ _____________________________________
+< TASK [redis : Extract Redis source] >
+ -------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-2]
+ ________________________________________
+< TASK [redis : Build and install Redis] >
+ ----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-2]
+ _____________________________________________________
+< TASK [redis : Create Redis configuration directory] >
+ -----------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-2]
+ ____________________________________________
+< TASK [redis : Create Redis data directory] >
+ --------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-2]
+ ________________________________
+< TASK [redis : Configure Redis] >
+ --------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-2]
+ ________________________________________
+< TASK [redis : Ensure Redis is running] >
+ ----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-2]
+ ______________________
+< TASK [Wait for sync] >
+ ----------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-2]
+ ___________________________
+< TASK [Confirm cluster ok] >
+ ---------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-2]
+ _______________________
+< TASK [Print progress] >
+ -----------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-2] => 
+  msg: '[5/6] Upgraded master 10.10.0.12 — cluster: ok'
+ ________________________
+< PLAY [Upgrade Masters] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ________________________
+< TASK [Gathering Facts] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-3]
+ ______________________________
+< TASK [Check current version] >
+ ------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-3]
+ _________________________________
+< TASK [Skip if already upgraded] >
+ ---------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-3]
+ ________________________________________________________
+< TASK [Find this master's replica and trigger failover] >
+ --------------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-3]
+ ___________________
+< TASK [Stop Redis] >
+ -------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-3]
+ _______________________________
+< TASK [Install target version] >
+ -------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ___________________________________________
+< TASK [redis : Install build dependencies] >
+ -------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-3]
+ ___________________________________________________
+/ TASK [redis : Check if requested Redis version is \
+\ installed]                                        /
+ ---------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-3]
+ ______________________________________
+< TASK [redis : Download Redis source] >
+ --------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-3]
+ _____________________________________
+< TASK [redis : Extract Redis source] >
+ -------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-3]
+ ________________________________________
+< TASK [redis : Build and install Redis] >
+ ----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-3]
+ _____________________________________________________
+< TASK [redis : Create Redis configuration directory] >
+ -----------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-3]
+ ____________________________________________
+< TASK [redis : Create Redis data directory] >
+ --------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-3]
+ ________________________________
+< TASK [redis : Configure Redis] >
+ --------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-3]
+ ________________________________________
+< TASK [redis : Ensure Redis is running] >
+ ----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-3]
+ ______________________
+< TASK [Wait for sync] >
+ ----------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-3]
+ ___________________________
+< TASK [Confirm cluster ok] >
+ ---------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-3]
+ _______________________
+< TASK [Print progress] >
+ -----------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-3] => 
+  msg: '[6/6] Upgraded master 10.10.0.13 — cluster: ok'
+ ____________
+< PLAY RECAP >
+ ------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+redis-node-1               : ok=17   changed=8    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+redis-node-2               : ok=17   changed=8    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+redis-node-3               : ok=17   changed=8    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+redis-node-4               : ok=16   changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+redis-node-5               : ok=16   changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+redis-node-6               : ok=16   changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+ ____________________________________
+< PLAY [Verify Redis Data Integrity] >
+ ------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ________________________
+< TASK [Gathering Facts] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ ________________________________
+< TASK [Run verification script] >
+ --------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-1]
+ _____________________________
+< TASK [Print verify results] >
+ -----------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1] => 
+  msg: PASS — 1000/1000 keys verified
+ ____________
+< PLAY RECAP >
+ ------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+redis-node-1               : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+ ________________________________
+< PLAY [Status of Redis Cluster] >
+ --------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ________________________
+< TASK [Gathering Facts] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ __________________________
+< TASK [Run status script] >
+ --------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+fatal: [redis-node-1]: FAILED! => changed=false 
+  cmd: |-
+    #!/bin/bash
+    STATE=$(redis-cli cluster info 2>/dev/null | grep 'cluster_state:' | cut -d: -f2 | tr -d '\r')
+    if [ -z "$STATE" ]; then
+        STATE="fail"
+    fi
+  
+    echo "Cluster State: $STATE"
+    echo ""
+  
+    NODES_RAW=$(redis-cli cluster nodes 2>/dev/null)
+  
+    declare -A NODE_ROLES
+    declare -A NODE_MASTERS
+    declare -A NODE_SLOTS
+    declare -A MASTER_IP_PORT_BY_ID
+  
+    while read -r line; do
+        if [ -z "$line" ]; then continue; fi
+        ID=$(echo "$line" | awk '{print $1}')
+        ADDR=$(echo "$line" | awk '{print $2}' | cut -d@ -f1)
+        FLAGS=$(echo "$line" | awk '{print $3}')
+        MASTER_ID=$(echo "$line" | awk '{print $4}')
+        SLOTS=$(echo "$line" | awk '{for(i=9;i<=NF;++i) printf "%s ", $i}' | sed 's/ *$//')
+  
+        if [[ "$FLAGS" == *"master"* ]]; then
+            ROLE="master"
+            NODE_ROLES[$ADDR]="master"
+            NODE_SLOTS[$ADDR]="$SLOTS"
+            MASTER_IP_PORT_BY_ID[$ID]="$ADDR"
+        else
+            ROLE="replica"
+            NODE_ROLES[$ADDR]="replica"
+            NODE_MASTERS[$ADDR]="$MASTER_ID"
+        fi
+    done <<< "$NODES_RAW"
+  
+    echo "MASTERS"
+    for ADDR in $(echo "${!NODE_ROLES[@]}" | tr ' ' '\n' | sort); do
+        if [ "${NODE_ROLES[$ADDR]}" = "master" ]; then
+            IP=${ADDR%:*}
+            PORT=${ADDR#*:}
+            INFO=$(redis-cli -h $IP -p $PORT info 2>/dev/null)
+            VERS=$(echo "$INFO" | grep '^redis_version:' | cut -d: -f2 | tr -d '\r')
+            MEM=$(echo "$INFO" | grep '^used_memory_human:' | cut -d: -f2 | tr -d '\r')
+            KEYS=$(echo "$INFO" | grep '^db0:' | cut -d, -f1 | cut -d= -f2 | tr -d '\r')
+            if [ -z "$KEYS" ]; then KEYS="0"; fi
+  
+            SLOTS="${NODE_SLOTS[$ADDR]}"
+            echo " $ADDR [master] v$VERS slots: $SLOTS keys: $KEYS mem: $MEM"
+        fi
+    done
+  
+    echo ""
+    echo "REPLICAS"
+    for ADDR in $(echo "${!NODE_ROLES[@]}" | tr ' ' '\n' | sort); do
+        if [ "${NODE_ROLES[$ADDR]}" = "replica" ]; then
+            IP=${ADDR%:*}
+            PORT=${ADDR#*:}
+            INFO=$(redis-cli -h $IP -p $PORT info 2>/dev/null)
+            VERS=$(echo "$INFO" | grep '^redis_version:' | cut -d: -f2 | tr -d '\r')
+            MEM=$(echo "$INFO" | grep '^used_memory_human:' | cut -d: -f2 | tr -d '\r')
+  
+            M_ID="${NODE_MASTERS[$ADDR]}"
+            M_ADDR="${MASTER_IP_PORT_BY_ID[$M_ID]}"
+  
+            echo " $ADDR [replica] v$VERS replicating: $M_ADDR mem: $MEM"
+        fi
+    done
+  delta: '0:00:00.004677'
+  end: '2026-06-17 06:38:35.281503'
+  msg: non-zero return code
+  rc: 2
+  start: '2026-06-17 06:38:35.276826'
+  stderr: |-
+    /bin/sh: 12: declare: not found
+    /bin/sh: 13: declare: not found
+    /bin/sh: 14: declare: not found
+    /bin/sh: 15: declare: not found
+    /bin/sh: 35: Syntax error: redirection unexpected
+  stderr_lines: <omitted>
+  stdout: 'Cluster State: ok'
+  stdout_lines: <omitted>
+ ____________
+< PLAY RECAP >
+ ------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+redis-node-1               : ok=1    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
+✓ podman version 4.9.3 found
+✓ Ansible 2.16.3 found
+Proceeding...
+Error: Playbook status.yml failed with exit code 2

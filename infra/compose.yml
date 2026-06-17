@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  redis-node-1:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: redis-node-ssh
+    container_name: redis-node-1
+    networks:
+      redis_net:
+        ipv4_address: 10.10.0.11
+    volumes:
+      - ./id_rsa.pub:/tmp/id_rsa.pub:ro
+    restart: always
+
+  redis-node-2:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: redis-node-ssh
+    container_name: redis-node-2
+    networks:
+      redis_net:
+        ipv4_address: 10.10.0.12
+    volumes:
+      - ./id_rsa.pub:/tmp/id_rsa.pub:ro
+    restart: always
+
+  redis-node-3:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: redis-node-ssh
+    container_name: redis-node-3
+    networks:
+      redis_net:
+        ipv4_address: 10.10.0.13
+    volumes:
+      - ./id_rsa.pub:/tmp/id_rsa.pub:ro
+    restart: always
+
+  redis-node-4:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: redis-node-ssh
+    container_name: redis-node-4
+    networks:
+      redis_net:
+        ipv4_address: 10.10.0.14
+    volumes:
+      - ./id_rsa.pub:/tmp/id_rsa.pub:ro
+    restart: always
+
+  redis-node-5:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: redis-node-ssh
+    container_name: redis-node-5
+    networks:
+      redis_net:
+        ipv4_address: 10.10.0.15
+    volumes:
+      - ./id_rsa.pub:/root/.ssh/authorized_keys:ro
+    restart: always
+
+  redis-node-6:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: redis-node-ssh
+    container_name: redis-node-6
+    networks:
+      redis_net:
+        ipv4_address: 10.10.0.16
+    volumes:
+      - ./id_rsa.pub:/root/.ssh/authorized_keys:ro
+    restart: always
+
+networks:
+  redis_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.0.0/24

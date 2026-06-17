@@ -1,0 +1,107 @@
+---
+- name: Full Verification of Redis Cluster
+  hosts: redis[0]
+  become: yes
+  tasks:
+    - name: Run full verification script
+      shell: |
+        #!/bin/bash
+        ALL_PASS=true
+
+        # 1. Data integrity
+        KEYS=$(redis-cli --cluster call 127.0.0.1:6379 keys 'key:*' 2>/dev/null | grep '^key:' | sort | uniq)
+        TOTAL_KEYS=$(echo "$KEYS" | wc -w)
+        MISSING=0
+        MISMATCH=0
+        if [ "$TOTAL_KEYS" -gt 0 ]; then
+            for KEY in $KEYS; do
+                EXPECTED=$(echo -n "$KEY" | sha256sum | awk '{print $1}')
+                ACTUAL=$(redis-cli -c get $KEY | tr -d '\r')
+                if [ -z "$ACTUAL" ] || [ "$ACTUAL" = "(nil)" ]; then
+                    MISSING=$((MISSING+1))
+                elif [ "$ACTUAL" != "$EXPECTED" ]; then
+                    MISMATCH=$((MISMATCH+1))
+                fi
+            done
+        fi
+        if [ "$MISSING" -eq 0 ] && [ "$MISMATCH" -eq 0 ]; then
+            echo "[PASS] Data integrity ($TOTAL_KEYS keys verified)"
+        else
+            echo "[FAIL] Data integrity ($MISSING missing, $MISMATCH mismatch)"
+            ALL_PASS=false
+        fi
+
+        # 2. Version consistency
+        VERSIONS=$(redis-cli --cluster call 127.0.0.1:6379 info server 2>/dev/null | grep 'redis_version:' | cut -d: -f2 | tr -d '\r' | sort | uniq)
+        NUM_VERSIONS=$(echo "$VERSIONS" | wc -l)
+        if [ "$NUM_VERSIONS" -eq 1 ]; then
+            echo "[PASS] Version consistency (all nodes on v$VERSIONS)"
+        else
+            echo "[FAIL] Version consistency (multiple versions found: $(echo $VERSIONS | tr '\n' ' '))"
+            ALL_PASS=false
+        fi
+
+        # 3. Topology health
+        SLOTS=$(redis-cli cluster info 2>/dev/null | grep 'cluster_slots_assigned:' | cut -d: -f2 | tr -d '\r')
+        MASTERS_WITHOUT_REPLICA=0
+        NODES=$(redis-cli cluster nodes 2>/dev/null)
+        MASTER_IDS=$(echo "$NODES" | awk '$3 ~ /master/ {print $1}')
+        for MID in $MASTER_IDS; do
+            REPLICAS=$(echo "$NODES" | awk -v id="$MID" '$4 == id {print $1}' | wc -l)
+            if [ "$REPLICAS" -eq 0 ]; then
+                MASTERS_WITHOUT_REPLICA=$((MASTERS_WITHOUT_REPLICA+1))
+            fi
+        done
+
+        if [ "$SLOTS" = "16384" ] && [ "$MASTERS_WITHOUT_REPLICA" -eq 0 ]; then
+            echo "[PASS] Topology health (16384 slots covered, all masters have replicas)"
+        else
+            echo "[FAIL] Topology health (slots: ${SLOTS:-0}, masters without replica: $MASTERS_WITHOUT_REPLICA)"
+            ALL_PASS=false
+        fi
+
+        # 4. Cluster state
+        STATE=$(redis-cli cluster info 2>/dev/null | grep 'cluster_state:' | cut -d: -f2 | tr -d '\r')
+        if [ "$STATE" = "ok" ]; then
+            echo "[PASS] Cluster state (ok)"
+        else
+            echo "[FAIL] Cluster state (${STATE:-fail})"
+            ALL_PASS=false
+        fi
+
+        # 5. Replication health
+        REPLICAS_DOWN=0
+        REPLICA_IPS=$(echo "$NODES" | awk '$3 ~ /slave/ {print $2}' | cut -d@ -f1)
+        for RIP in $REPLICA_IPS; do
+            IP=${RIP%:*}
+            PORT=${RIP#*:}
+            STATUS=$(redis-cli -h $IP -p $PORT info replication 2>/dev/null | grep 'master_link_status:' | cut -d: -f2 | tr -d '\r')
+            if [ "$STATUS" != "up" ]; then
+                REPLICAS_DOWN=$((REPLICAS_DOWN+1))
+            fi
+        done
+
+        if [ "$REPLICAS_DOWN" -eq 0 ]; then
+            echo "[PASS] Replication health (all replicas master_link_status:up)"
+        else
+            echo "[FAIL] Replication health ($REPLICAS_DOWN replicas disconnected)"
+            ALL_PASS=false
+        fi
+
+        if [ "$ALL_PASS" = true ]; then
+            exit 0
+        else
+            exit 1
+        fi
+      register: full_verify_results
+      ignore_errors: yes
+
+    - name: Print full verification results
+      debug:
+        msg: |
+          {{ full_verify_results.stdout }}
+
+    - name: Fail playbook if any check failed
+      fail:
+        msg: "Full verification failed. See output above."
+      when: full_verify_results.rc != 0

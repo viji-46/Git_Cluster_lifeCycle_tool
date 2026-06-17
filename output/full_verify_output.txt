@@ -1,0 +1,69 @@
+ ___________________________________________
+< PLAY [Full Verification of Redis Cluster] >
+ -------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ________________________
+< TASK [Gathering Facts] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ _____________________________________
+< TASK [Run full verification script] >
+ -------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-1]
+ ________________________________________
+< TASK [Print full verification results] >
+ ----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1] => 
+  msg: |-
+    [PASS] Data integrity (1000 keys verified)
+    [PASS] Version consistency (all nodes on v7.2.6)
+    [PASS] Topology health (16384 slots covered, all masters have replicas)
+    [PASS] Cluster state (ok)
+    [PASS] Replication health (all replicas master_link_status:up)
+ __________________________________________
+< TASK [Fail playbook if any check failed] >
+ ------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+skipping: [redis-node-1]
+ ____________
+< PLAY RECAP >
+ ------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+redis-node-1               : ok=3    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+✓ podman version 4.9.3 found
+✓ Ansible 2.16.3 found
+Proceeding...

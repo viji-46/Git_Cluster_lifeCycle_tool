@@ -1,0 +1,83 @@
+ ___________________________
+< PLAY [Seed Redis Cluster] >
+ ---------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ________________________
+< TASK [Gathering Facts] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ _________________________________
+< TASK [Generate and insert keys] >
+ ---------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-1]
+ _____________________________________________
+< TASK [Get keys distribution across masters] >
+ ---------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1] => (item=redis-node-1)
+ok: [redis-node-1] => (item=redis-node-2)
+ok: [redis-node-1] => (item=redis-node-3)
+ ____________________________________________
+< TASK [Display total inserted and failures] >
+ --------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1] => 
+  msg:
+  - TOTAL_INSERTED=1000
+  - FAILURES=0
+ ____________________________________________
+< TASK [Display distribution across masters] >
+ --------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1] => (item={'changed': False, 'stdout': '333', 'stderr': '', 'rc': 0, 'cmd': "redis-cli -h 10.10.0.11 info keyspace | grep '^db0' | cut -d',' -f1 | cut -d'=' -f2 || echo 0\n", 'start': '2026-06-17 06:21:06.914438', 'end': '2026-06-17 06:21:06.920255', 'delta': '0:00:00.005817', 'msg': '', 'invocation': {'module_args': {'_raw_params': "redis-cli -h 10.10.0.11 info keyspace | grep '^db0' | cut -d',' -f1 | cut -d'=' -f2 || echo 0\n", '_uses_shell': True, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['333'], 'stderr_lines': [], 'failed': False, 'item': 'redis-node-1', 'ansible_loop_var': 'item'}) => 
+  msg: 'Master redis-node-1 (10.10.0.11): 333 keys'
+ok: [redis-node-1] => (item={'changed': False, 'stdout': '324', 'stderr': '', 'rc': 0, 'cmd': "redis-cli -h 10.10.0.12 info keyspace | grep '^db0' | cut -d',' -f1 | cut -d'=' -f2 || echo 0\n", 'start': '2026-06-17 06:21:07.036739', 'end': '2026-06-17 06:21:07.040089', 'delta': '0:00:00.003350', 'msg': '', 'invocation': {'module_args': {'_raw_params': "redis-cli -h 10.10.0.12 info keyspace | grep '^db0' | cut -d',' -f1 | cut -d'=' -f2 || echo 0\n", '_uses_shell': True, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['324'], 'stderr_lines': [], 'failed': False, 'item': 'redis-node-2', 'ansible_loop_var': 'item'}) => 
+  msg: 'Master redis-node-2 (10.10.0.12): 324 keys'
+ok: [redis-node-1] => (item={'changed': False, 'stdout': '343', 'stderr': '', 'rc': 0, 'cmd': "redis-cli -h 10.10.0.13 info keyspace | grep '^db0' | cut -d',' -f1 | cut -d'=' -f2 || echo 0\n", 'start': '2026-06-17 06:21:07.151006', 'end': '2026-06-17 06:21:07.154141', 'delta': '0:00:00.003135', 'msg': '', 'invocation': {'module_args': {'_raw_params': "redis-cli -h 10.10.0.13 info keyspace | grep '^db0' | cut -d',' -f1 | cut -d'=' -f2 || echo 0\n", '_uses_shell': True, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['343'], 'stderr_lines': [], 'failed': False, 'item': 'redis-node-3', 'ansible_loop_var': 'item'}) => 
+  msg: 'Master redis-node-3 (10.10.0.13): 343 keys'
+ ____________
+< PLAY RECAP >
+ ------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+redis-node-1               : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+✓ podman version 4.9.3 found
+✓ Ansible 2.16.3 found
+Proceeding...

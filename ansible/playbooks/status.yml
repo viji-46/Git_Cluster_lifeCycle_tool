@@ -1,0 +1,84 @@
+---
+- name: Status of Redis Cluster
+  hosts: redis[0]
+  become: yes
+  tasks:
+    - name: Run status script
+      shell: |
+        #!/bin/bash
+        STATE=$(redis-cli cluster info 2>/dev/null | grep 'cluster_state:' | cut -d: -f2 | tr -d '\r')
+        if [ -z "$STATE" ]; then
+            STATE="fail"
+        fi
+
+        echo "Cluster State: $STATE"
+        echo ""
+
+        NODES_RAW=$(redis-cli cluster nodes 2>/dev/null)
+
+        declare -A NODE_ROLES
+        declare -A NODE_MASTERS
+        declare -A NODE_SLOTS
+        declare -A MASTER_IP_PORT_BY_ID
+
+        while read -r line; do
+            if [ -z "$line" ]; then continue; fi
+            ID=$(echo "$line" | awk '{print $1}')
+            ADDR=$(echo "$line" | awk '{print $2}' | cut -d@ -f1)
+            FLAGS=$(echo "$line" | awk '{print $3}')
+            MASTER_ID=$(echo "$line" | awk '{print $4}')
+            SLOTS=$(echo "$line" | awk '{for(i=9;i<=NF;++i) printf "%s ", $i}' | sed 's/ *$//')
+            
+            if [[ "$FLAGS" == *"master"* ]]; then
+                ROLE="master"
+                NODE_ROLES[$ADDR]="master"
+                NODE_SLOTS[$ADDR]="$SLOTS"
+                MASTER_IP_PORT_BY_ID[$ID]="$ADDR"
+            else
+                ROLE="replica"
+                NODE_ROLES[$ADDR]="replica"
+                NODE_MASTERS[$ADDR]="$MASTER_ID"
+            fi
+        done <<< "$NODES_RAW"
+
+        echo "MASTERS"
+        for ADDR in $(echo "${!NODE_ROLES[@]}" | tr ' ' '\n' | sort); do
+            if [ "${NODE_ROLES[$ADDR]}" = "master" ]; then
+                IP=${ADDR%:*}
+                PORT=${ADDR#*:}
+                INFO=$(redis-cli -h $IP -p $PORT info 2>/dev/null)
+                VERS=$(echo "$INFO" | grep '^redis_version:' | cut -d: -f2 | tr -d '\r')
+                MEM=$(echo "$INFO" | grep '^used_memory_human:' | cut -d: -f2 | tr -d '\r')
+                KEYS=$(echo "$INFO" | grep '^db0:' | cut -d, -f1 | cut -d= -f2 | tr -d '\r')
+                if [ -z "$KEYS" ]; then KEYS="0"; fi
+                
+                SLOTS="${NODE_SLOTS[$ADDR]}"
+                echo " $ADDR [master] v$VERS slots: $SLOTS keys: $KEYS mem: $MEM"
+            fi
+        done
+
+        echo ""
+        echo "REPLICAS"
+        for ADDR in $(echo "${!NODE_ROLES[@]}" | tr ' ' '\n' | sort); do
+            if [ "${NODE_ROLES[$ADDR]}" = "replica" ]; then
+                IP=${ADDR%:*}
+                PORT=${ADDR#*:}
+                INFO=$(redis-cli -h $IP -p $PORT info 2>/dev/null)
+                VERS=$(echo "$INFO" | grep '^redis_version:' | cut -d: -f2 | tr -d '\r')
+                MEM=$(echo "$INFO" | grep '^used_memory_human:' | cut -d: -f2 | tr -d '\r')
+                
+                M_ID="${NODE_MASTERS[$ADDR]}"
+                M_ADDR="${MASTER_IP_PORT_BY_ID[$M_ID]}"
+                
+                echo " $ADDR [replica] v$VERS replicating: $M_ADDR mem: $MEM"
+            fi
+        done
+      args:
+        executable: /bin/bash
+      register: status_results
+      changed_when: false
+
+    - name: Print cluster status
+      debug:
+        msg: |
+          {{ status_results.stdout }}

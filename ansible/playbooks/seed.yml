@@ -1,0 +1,43 @@
+---
+- name: Seed Redis Cluster
+  hosts: redis[0]
+  become: yes
+  vars:
+    num_keys: 1000
+  tasks:
+    - name: Generate and insert keys
+      shell: |
+        #!/bin/bash
+        KEYS={{ num_keys }}
+        > /tmp/seed.txt
+        for i in $(seq 1 $KEYS); do
+            KEY=$(printf "key:%04d" $i)
+            VAL=$(echo -n "$KEY" | sha256sum | awk '{print $1}')
+            echo "SET $KEY $VAL" >> /tmp/seed.txt
+        done
+        
+        # Run via redis-cli -c
+        cat /tmp/seed.txt | redis-cli -c > /tmp/seed_output.txt
+        
+        SUCCESS=$(grep -c 'OK' /tmp/seed_output.txt || true)
+        FAIL=$(grep -c 'ERR' /tmp/seed_output.txt || true)
+        
+        echo "TOTAL_INSERTED=$SUCCESS"
+        echo "FAILURES=$FAIL"
+      register: seed_results
+
+    - name: Get keys distribution across masters
+      shell: >
+        redis-cli -h {{ hostvars[item]['ansible_host'] }} info keyspace | grep '^db0' | cut -d',' -f1 | cut -d'=' -f2 || echo 0
+      register: master_keys
+      loop: "{{ groups['redis_masters'] }}"
+      changed_when: false
+
+    - name: Display total inserted and failures
+      debug:
+        msg: "{{ seed_results.stdout_lines }}"
+
+    - name: Display distribution across masters
+      debug:
+        msg: "Master {{ item.item }} ({{ hostvars[item.item]['ansible_host'] }}): {{ item.stdout }} keys"
+      loop: "{{ master_keys.results }}"

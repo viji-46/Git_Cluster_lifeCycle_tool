@@ -1,0 +1,67 @@
+---
+- name: Install build dependencies
+  apt:
+    name:
+      - build-essential
+      - tcl
+      - wget
+      - pkg-config
+      - procps
+    state: present
+    update_cache: yes
+
+- name: Check if requested Redis version is installed
+  command: redis-server -v
+  register: redis_version_check
+  changed_when: false
+  failed_when: false
+
+- name: Download Redis source
+  get_url:
+    url: "https://download.redis.io/releases/redis-{{ redis_version }}.tar.gz"
+    dest: "/tmp/redis-{{ redis_version }}.tar.gz"
+  when: >
+    redis_version_check.rc != 0 or
+    redis_version not in redis_version_check.stdout
+
+- name: Extract Redis source
+  unarchive:
+    src: "/tmp/redis-{{ redis_version }}.tar.gz"
+    dest: "/tmp/"
+    remote_src: yes
+  when: >
+    redis_version_check.rc != 0 or
+    redis_version not in redis_version_check.stdout
+
+- name: Build and install Redis
+  command: make install
+  args:
+    chdir: "/tmp/redis-{{ redis_version }}"
+  when: >
+    redis_version_check.rc != 0 or
+    redis_version not in redis_version_check.stdout
+
+- name: Create Redis configuration directory
+  file:
+    path: /etc/redis
+    state: directory
+
+- name: Create Redis data directory
+  file:
+    path: /var/lib/redis
+    state: directory
+
+- name: Configure Redis
+  template:
+    src: redis.conf.j2
+    dest: /etc/redis/redis.conf
+  notify: restart redis
+
+- name: Ensure Redis is running
+  shell: |
+    if ! pgrep redis-server > /dev/null; then
+      redis-server /etc/redis/redis.conf --daemonize yes --dir /var/lib/redis
+      echo "started"
+    fi
+  register: start_redis
+  changed_when: "'started' in start_redis.stdout"

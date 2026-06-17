@@ -1,0 +1,248 @@
+ ______________________________
+< PLAY [Provision Redis Nodes] >
+ ------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ________________________
+< TASK [Gathering Facts] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-4]
+ok: [redis-node-2]
+ok: [redis-node-1]
+ok: [redis-node-5]
+ok: [redis-node-3]
+ok: [redis-node-6]
+ ___________________________________________
+< TASK [redis : Install build dependencies] >
+ -------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-5]
+ok: [redis-node-2]
+ok: [redis-node-1]
+ok: [redis-node-4]
+ok: [redis-node-3]
+ok: [redis-node-6]
+ ___________________________________________________
+/ TASK [redis : Check if requested Redis version is \
+\ installed]                                        /
+ ---------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-5]
+ok: [redis-node-1]
+ok: [redis-node-3]
+ok: [redis-node-6]
+ok: [redis-node-2]
+ok: [redis-node-4]
+ ______________________________________
+< TASK [redis : Download Redis source] >
+ --------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+skipping: [redis-node-1]
+skipping: [redis-node-2]
+skipping: [redis-node-3]
+skipping: [redis-node-4]
+skipping: [redis-node-5]
+skipping: [redis-node-6]
+ _____________________________________
+< TASK [redis : Extract Redis source] >
+ -------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+skipping: [redis-node-1]
+skipping: [redis-node-2]
+skipping: [redis-node-3]
+skipping: [redis-node-4]
+skipping: [redis-node-5]
+skipping: [redis-node-6]
+ ________________________________________
+< TASK [redis : Build and install Redis] >
+ ----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+skipping: [redis-node-1]
+skipping: [redis-node-2]
+skipping: [redis-node-3]
+skipping: [redis-node-4]
+skipping: [redis-node-5]
+skipping: [redis-node-6]
+ _____________________________________________________
+< TASK [redis : Create Redis configuration directory] >
+ -----------------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ok: [redis-node-3]
+ok: [redis-node-2]
+ok: [redis-node-6]
+ok: [redis-node-5]
+ok: [redis-node-4]
+ ____________________________________________
+< TASK [redis : Create Redis data directory] >
+ --------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-3]
+ok: [redis-node-4]
+ok: [redis-node-5]
+ok: [redis-node-1]
+ok: [redis-node-2]
+ok: [redis-node-6]
+ ________________________________
+< TASK [redis : Configure Redis] >
+ --------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-4]
+ok: [redis-node-5]
+ok: [redis-node-3]
+ok: [redis-node-2]
+ok: [redis-node-1]
+ok: [redis-node-6]
+ ________________________________________
+< TASK [redis : Ensure Redis is running] >
+ ----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+changed: [redis-node-2]
+changed: [redis-node-4]
+changed: [redis-node-3]
+changed: [redis-node-5]
+changed: [redis-node-6]
+ ___________________________
+< PLAY [Form Redis Cluster] >
+ ---------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ___________________________________________
+< TASK [Check if cluster is already formed] >
+ -------------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ _________________________
+< TASK [Form the cluster] >
+ -------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+changed: [redis-node-1]
+ ______________________________________
+< TASK [Wait for cluster to stabilize] >
+ --------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+Pausing for 2 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [redis-node-1]
+ ___________________________
+< TASK [Get final topology] >
+ ---------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ _____________________________
+< TASK [Print final topology] >
+ -----------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1] => 
+  msg: |-
+    Final Cluster Topology:
+    ff12c2de4536e7f69013db40f859291492c54669 10.10.0.16:6379@16379 slave 18a5260cea7a1f712880dc0134168b64fda37834 0 1781677213000 2 connected
+    1fffb822d97ad3f5a605d33650f04fee6f027123 10.10.0.14:6379@16379 slave f755dc6a9eb43652ee4bdf6f26219b4684b2c40e 0 1781677212599 3 connected
+    2a8b6bb87402d9c8ebd57e5d32a3bae70cc22978 10.10.0.11:6379@16379 myself,master - 0 1781677213000 1 connected 0-5460
+    0201eb1a4d916f4f02fb8237913e647108dd3f60 10.10.0.15:6379@16379 slave 2a8b6bb87402d9c8ebd57e5d32a3bae70cc22978 0 1781677213000 1 connected
+    f755dc6a9eb43652ee4bdf6f26219b4684b2c40e 10.10.0.13:6379@16379 master - 0 1781677214305 3 connected 10923-16383
+    18a5260cea7a1f712880dc0134168b64fda37834 10.10.0.12:6379@16379 master - 0 1781677213302 2 connected 5461-10922
+ ____________
+< PLAY RECAP >
+ ------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+redis-node-1               : ok=12   changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+redis-node-2               : ok=7    changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+redis-node-3               : ok=7    changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+redis-node-4               : ok=7    changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+redis-node-5               : ok=7    changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+redis-node-6               : ok=7    changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+
+✓ podman version 4.9.3 found
+✓ Ansible 2.16.3 found
+Proceeding...

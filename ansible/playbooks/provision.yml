@@ -1,0 +1,42 @@
+---
+- name: Provision Redis Nodes
+  hosts: redis
+  become: yes
+  gather_facts: yes
+  roles:
+    - redis
+
+- name: Form Redis Cluster
+  hosts: redis[0]
+  become: yes
+  gather_facts: no
+  tasks:
+    - name: Check if cluster is already formed
+      command: redis-cli cluster nodes
+      register: cluster_nodes_check
+      changed_when: false
+
+    - name: Form the cluster
+      command: >
+        redis-cli --cluster create
+        {% for host in groups['redis'] %}
+        {{ hostvars[host]['ansible_host'] }}:6379 
+        {% endfor %}
+        --cluster-replicas 1 --cluster-yes
+      when: "(cluster_nodes_check.stdout_lines | length) < 3"
+
+    - name: Wait for cluster to stabilize
+      pause:
+        seconds: 2
+      when: "(cluster_nodes_check.stdout_lines | length) < 3"
+
+    - name: Get final topology
+      command: redis-cli cluster nodes
+      register: cluster_nodes
+      changed_when: false
+
+    - name: Print final topology
+      debug:
+        msg: |
+          Final Cluster Topology:
+          {{ cluster_nodes.stdout }}

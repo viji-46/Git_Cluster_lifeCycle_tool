@@ -1,0 +1,43 @@
+---
+- name: Verify Redis Data Integrity
+  hosts: redis[0]
+  become: yes
+  tasks:
+    - name: Run verification script
+      shell: |
+        #!/bin/bash
+        # Get all keys matching the pattern from all masters and deduplicate
+        KEYS=$(redis-cli --cluster call 127.0.0.1:6379 keys 'key:*' 2>/dev/null | grep '^key:' | sort | uniq)
+        TOTAL_KEYS=$(echo "$KEYS" | wc -w)
+        
+        if [ "$TOTAL_KEYS" -eq 0 ]; then
+            echo "FAIL — 0 keys missing, 0 values mismatched (No keys found)"
+            exit 0
+        fi
+
+        MISSING=0
+        MISMATCH=0
+        VERIFIED=0
+
+        for KEY in $KEYS; do
+            EXPECTED=$(echo -n "$KEY" | sha256sum | awk '{print $1}')
+            ACTUAL=$(redis-cli -c get $KEY | tr -d '\r')
+            if [ -z "$ACTUAL" ] || [ "$ACTUAL" = "(nil)" ]; then
+                MISSING=$((MISSING+1))
+            elif [ "$ACTUAL" != "$EXPECTED" ]; then
+                MISMATCH=$((MISMATCH+1))
+            else
+                VERIFIED=$((VERIFIED+1))
+            fi
+        done
+
+        if [ "$MISSING" -eq 0 ] && [ "$MISMATCH" -eq 0 ]; then
+            echo "PASS — $VERIFIED/$TOTAL_KEYS keys verified"
+        else
+            echo "FAIL — $MISSING keys missing, $MISMATCH values mismatched"
+        fi
+      register: verify_results
+
+    - name: Print verify results
+      debug:
+        msg: "{{ verify_results.stdout }}"

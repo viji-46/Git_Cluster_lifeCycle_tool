@@ -1,0 +1,65 @@
+ ________________________________
+< PLAY [Status of Redis Cluster] >
+ --------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ ________________________
+< TASK [Gathering Facts] >
+ ------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ __________________________
+< TASK [Run status script] >
+ --------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1]
+ _____________________________
+< TASK [Print cluster status] >
+ -----------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+ok: [redis-node-1] => 
+  msg: |-
+    Cluster State: ok
+  
+    MASTERS
+     10.10.0.14:6379 [master] v7.2.6 slots: 10923-16383 keys: 343 mem: 1.86M
+     10.10.0.15:6379 [master] v7.2.6 slots: 0-5460 keys: 333 mem: 1.86M
+     10.10.0.16:6379 [master] v7.2.6 slots: 5461-10922 keys: 324 mem: 1.85M
+  
+    REPLICAS
+     10.10.0.11:6379 [replica] v7.2.6 replicating: 10.10.0.15:6379 mem: 1.77M
+     10.10.0.12:6379 [replica] v7.2.6 replicating: 10.10.0.16:6379 mem: 1.76M
+     10.10.0.13:6379 [replica] v7.2.6 replicating: 10.10.0.14:6379 mem: 1.77M
+ ____________
+< PLAY RECAP >
+ ------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+redis-node-1               : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+✓ podman version 4.9.3 found
+✓ Ansible 2.16.3 found
+Proceeding...
